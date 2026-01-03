@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Vendas - Relatórios Automatizados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Dashboard de Vendas - Relatórios Automatizados por Horário</h1>
+    <p>Insira as metas diárias (por valor em R$) e os dados atuais. Campos são opcionais - o relatório será gerado mesmo com alguns vazios!</p>
+
+    <form id="formVendas">
+        <h2>Metas Diárias (por Valor)</h2>
+        <label>Meta de Vendas Totais (R$):</label>
+        <input type="number" id="metaVendas">
+
+        <label>Meta de app (%):</label>
+        <input type="number" id="metaApp">
+
+        <label>Meta de Cartões Feitos (quantidade):</label>
+        <input type="number" id="metaCartoes">
+
+        <label>Meta de 0 + 15 (R$):</label>
+        <input type="number" id="meta0mais15">
+
+        <h2>Dados Atuais</h2>
+        <label>Vendas no Horário Atual (R$):</label>
+        <input type="number" id="vendasHorario">
+
+        <label>Cupons identificados (via app):</label>
+        <input type="number" id="cuponsIdentificados">
+
+        <label>Cupons totais (passados no caixa):</label>
+        <input type="number" id="cuponsTotais">
+
+        <label>Cartões Feitos Atuais (quantidade):</label>
+        <input type="number" id="cartoesAtuais">
+
+        <h2>Parcelamento (0 + 15) por Valor</h2>
+        <label>Vendas Parceladas (15 parcelas) (R$):</label>
+        <input type="number" id="parcelado15">
+
+        <button type="button" onclick="calcularRelatorio()">Calcular Relatório</button>
+    </form>
+
+    <div id="relatorio" class="animado" style="display: none;">
+        <h2>Relatório Atual 📊</h2>
+        <p id="vendasHorarioTexto"></p>
+        <p id="porcentagemApp"></p>
+        <p id="cartoesFeitos"></p>
+        <p id="faltaVendas"></p>
+        <p id="faltaApp"></p>
+        <p id="faltaCartoes"></p>
+        <p id="falta0mais15"></p>
+        <p id="parcelamentoTexto"></p>
+        <button type="button" onclick="copiarRelatorio()">Copiar Relatório para WhatsApp</button>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+
+</html>
